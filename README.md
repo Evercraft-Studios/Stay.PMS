@@ -43,7 +43,7 @@ To keep guest experiences clean and prevent staff or administrative tooling from
 The included `./setup.sh` script installs Docker Engine and the Compose plugin if needed, prompts for database engine (**PostgreSQL 16** or **MySQL 8.4**), Master Admin credentials, generates a 256-bit `MASTER_ENCRYPTION_KEY`, writes `.env` (`chmod 600`), and launches the stack:
 
 ```bash
-git clone https://github.com/canialhk/Stay.PMS
+git clone https://github.com/Evercraft-Studios/Stay.PMS
 cd <repo-directory>
 chmod +x setup.sh
 sudo ./setup.sh
