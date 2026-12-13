@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: "Fraunces", ui-serif, Georgia, Cambria, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-alabaster: #FAF9F6;
+  --color-charcoal: #1C1917;
+  --color-bronze: #9A6B3E;
+  --color-forest: #1E3A2F;
+  --color-desk-bg: #F8FAFC;
+  --color-desk-border: #E2E8F0;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  altcha-widget {
+    --altcha-border-color: #d6d3d1;
+    --altcha-border-width: 1px;
+    --altcha-border-radius: 0.375rem;
+    --altcha-color-base: #faf9f6;
+    --altcha-color-base-content: #1c1917;
+    --altcha-color-neutral: #e7e5e4;
+    --altcha-color-neutral-content: #44403c;
+    --altcha-color-primary: #1e3a2f;
+    --altcha-color-primary-content: #ffffff;
+    --altcha-color-success: #166534;
+    --altcha-color-error: #991b1b;
+    --altcha-max-width: 100%;
+    --altcha-padding: 0.625rem 0.75rem;
+    display: block;
+    width: 100%;
+  }
+}
