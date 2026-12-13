@@ -35,7 +35,7 @@ sudo systemctl enable --now docker
 ```bash
 sudo mkdir -p /opt/hotel-pms
 sudo chown "$USER":"$USER" /opt/hotel-pms
-git clone https://github.com/canialhk/Stay.PMS /opt/hotel-pms
+git clone https://github.com/Evercraft-Studios/Stay.PMS.git /opt/hotel-pms
 cd /opt/hotel-pms
 ```
 
