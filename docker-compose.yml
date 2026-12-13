@@ -1,0 +1,70 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: hotel-pms-app
+    restart: unless-stopped
+    ports:
+      - "${PORT:-3000}:3000"
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      APP_URL: "${APP_URL:-http://localhost:3000}"
+      DB_TYPE: "${DB_TYPE:-postgres}"
+      DATABASE_URL: "${DATABASE_URL}"
+      MASTER_ADMIN_EMAIL: "${MASTER_ADMIN_EMAIL}"
+      MASTER_ADMIN_PASSWORD: "${MASTER_ADMIN_PASSWORD}"
+      MASTER_ENCRYPTION_KEY: "${MASTER_ENCRYPTION_KEY}"
+    volumes:
+      - uploads_data:/app/uploads
+      - app_local_data:/app/data
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:3000/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  postgres:
+    image: postgres:16-alpine
+    profiles: ["postgres"]
+    container_name: hotel-pms-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: "${DB_USER:-pms_user}"
+      POSTGRES_PASSWORD: "${DB_PASSWORD:-change_me_pg}"
+      POSTGRES_DB: "${DB_NAME:-hotel_pms}"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  mysql:
+    image: mysql:8.4
+    profiles: ["mysql"]
+    container_name: hotel-pms-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_USER: "${DB_USER:-pms_user}"
+      MYSQL_PASSWORD: "${DB_PASSWORD:-change_me_mysql}"
+      MYSQL_DATABASE: "${DB_NAME:-hotel_pms}"
+      MYSQL_ROOT_PASSWORD: "${MYSQL_ROOT_PASSWORD:-change_me_root}"
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${MYSQL_ROOT_PASSWORD:-change_me_root}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  db_data:
+    driver: local
+  uploads_data:
+    driver: local
+  app_local_data:
+    driver: local
