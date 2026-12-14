@@ -2736,7 +2736,7 @@ test('Cap (trycap.dev) HTTP Integration: Embedded challenge/redeem/WASM, Standal
       })
     ).text();
     assert.ok(!adminSettingsText.includes('cap_secret_private_999'));
-    assert.ok(adminSettingsText.includes('https://cap.hotel.example/cap_site_public_01'));
+    assert.ok(adminSettingsText.includes('https://cap.example.com/cap_site_public_01'));
   } finally {
     await ctx.close();
   }
