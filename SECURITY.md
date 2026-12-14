@@ -1,4 +1,4 @@
-# Security Policy & Production Hardening Guide
+# Security Policy
 
 ## Supported Versions
 
