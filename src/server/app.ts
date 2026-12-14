@@ -4674,8 +4674,14 @@ export function createApp(
     }
   );
 
+  const guestPdfRateLimiter = new AuthRateLimiter({
+    windowMs: 60 * 1000,
+    max: 10,
+  }).middleware();
+
   app.get(
     '/api/guest/pdf/receipt',
+    guestPdfRateLimiter,
     requireGuestAuth,
     async (req: GuestAuthenticatedRequest, res, next) => {
       try {
@@ -4705,6 +4711,7 @@ export function createApp(
 
   app.get(
     '/api/guest/pdf/invoice',
+    guestPdfRateLimiter,
     requireGuestAuth,
     async (req: GuestAuthenticatedRequest, res, next) => {
       try {
