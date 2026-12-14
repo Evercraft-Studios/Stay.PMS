@@ -1,6 +1,6 @@
 # Contributing
 
-Thank you for helping improve this open-source Hotel PMS.
+Thank you for helping improve Stay.PMS
 
 ## Development Workflow
 
