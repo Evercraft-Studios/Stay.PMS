@@ -8,7 +8,7 @@ Security patches target the latest commit on the main branch.
 
 Please **do not** open public GitHub issues for suspected security vulnerabilities.
 
-1. Contact the security team privately by reporting a vulnerability on Github under Security and qualtiy → Report a vulnerabiliy with:
+1. Contact the security team privately by reporting a vulnerability on GitHub under Security and quality → Report a vulnerability with:
    - Affected endpoint, component, or configuration path
    - Reproduction steps or proof of concept
    - Assessed impact (data exposure, privilege escalation, payment bypass, XSS, etc.)
@@ -21,7 +21,7 @@ Please **do not** open public GitHub issues for suspected security vulnerabiliti
 
 - **Encryption at Rest (`MASTER_ENCRYPTION_KEY`)**: Payment gateway API/webhook secrets, WorkOS API keys, OIDC client secrets, SMTP passwords, and external CAPTCHA secrets are encrypted with `AES-256-GCM` before database persistence. No `GET` API endpoint returns decrypted secret values.
 - **Role-Based Access Control (RBAC)**:
-  - `MASTER_ADMIN`: Immutable owner bootstrapped via environment variables or one-time first-run setup; cannot be deleted or downgraded via UI/API. Exclusively authorized to configure or trigger 30-day audit log retention cleanups (`/api/admin/audit-logs/retention`, `/api/admin/audit-logs/purge`), which always preserve `AUDIT_LOG_PURGE` compliance entries permanently.
+  - `MASTER_ADMIN`: Immutable owner bootstrapped via environment variables or one-time first-run setup; cannot be deleted or downgraded via UI/API. Exclusivelyauthorisedd to configure or trigger 30-day audit log retention cleanups (`/api/admin/audit-logs/retention`, `/api/admin/audit-logs/purge`), which always preserve `AUDIT_LOG_PURGE` compliance entries permanently.
   - `ADMIN`: Manages system settings, payment providers, OIDC/WorkOS config, CAPTCHA, Legal & Compliance, pricing rules, and users; explicitly blocked (`403 RBAC_DENIED`) from audit log retention/purge controls.
   - `MANAGER`: Manages rooms, room types, activities, reservations, rate overrides (with reason), and view-only pricing modifiers; blocked from system settings, audit log deletion/retention, and admin accounts.
   - `FRONT_DESK` & `HOUSEKEEPING`: Restricted to front-desk operations and room readiness routes.
@@ -31,7 +31,7 @@ Please **do not** open public GitHub issues for suspected security vulnerabiliti
   - Public booking endpoints (`/api/public/book*`) return availability and confirmation metadata strictly by room category and reservation reference (`RES-XXXXXX`), never exposing physical room numbers (`roomNumber`), `roomId`, other guests' records, or 6-character Check-In Codes before physical front-desk check-in.
 - **Session & Callback Hardening**:
   - WorkOS AuthKit sessions are persisted in an HMAC-signed `HttpOnly`, `SameSite=Lax` cookie (`loyalty_session`) backed by SHA-256 hashed server session records.
-  - OIDC and WorkOS authorization flows bind an expiration-checked, HMAC-signed `state` token to reject forged callbacks.
+  - OIDC and WorkOS authorisation flows bind an expiration-checked, HMAC-signed `state` token to reject forged callbacks.
 - **Plain-Text Escaping & Safe URLs**:
   - Admin-hosted legal documents (`/legal/terms`, `/legal/privacy`, `/legal/cookies`) render as React-escaped plain text (`whitespace-pre-wrap`) with zero raw HTML injection.
   - External legal policy URLs, OIDC issuers, and WorkOS redirects validate strictly for `http://` or `https://` schemes, rejecting `javascript:` and `data:` URIs.
