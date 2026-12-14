@@ -1,4 +1,4 @@
-# Open-Source Self-Hosted Hotel PMS
+# Stay.PMS
 
 A single-property, self-hosted Hotel Property Management System built with React, TypeScript, Express, and a unified SQL repository supporting **PostgreSQL 16**, **MySQL 8.4**, and **SQLite** (local development fallback).
 
