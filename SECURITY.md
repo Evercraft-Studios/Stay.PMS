@@ -8,11 +8,12 @@ Security patches target the latest commit on the main branch.
 
 Please **do not** open public GitHub issues for suspected security vulnerabilities.
 
-1. Contact the maintainer (**@canialhk**) privately at [security@staypms.evr.dpdns.org](mailto:security@staypms.dpdns.org) with:
+1. Contact the security team privately by reporting a vulnerability on Github under Security and qualtiy → Report a vulnerabiliy with:
    - Affected endpoint, component, or configuration path
    - Reproduction steps or proof of concept
    - Assessed impact (data exposure, privilege escalation, payment bypass, XSS, etc.)
-2. Allow reasonable time to verify and patch the issue before public disclosure.
+   - Supporting evidence
+2. Allow reasonable time for developers to verify and patch the issue before public disclosure.
 
 ---
 
