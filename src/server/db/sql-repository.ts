@@ -109,10 +109,9 @@ function normalizeUserRole(rawRole: string): UserRole {
 
 function generateAccessCode6(): string {
   const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-  const bytes = crypto.randomBytes(6);
   let out = '';
   for (let i = 0; i < 6; i += 1) {
-    out += alphabet[bytes[i] % alphabet.length];
+    out += alphabet[crypto.randomInt(alphabet.length)];
   }
   return out;
 }
