@@ -462,7 +462,15 @@ export function createApp(
     res.setHeader('Referrer-Policy', 'no-referrer');
     next();
   });
-
+  
+app.use(
+    new AuthRateLimiter({
+      windowMs: 15 * 60 * 1000,
+      max: Number(process.env.RATE_LIMIT_MAX) || 500,
+      maxEntries: 50_000,
+    }).middleware()
+  );
+  
   // =========================================================================
   // PAYMENT GATEWAY WEBHOOKS (Raw body required BEFORE express.json)
   // =========================================================================
